@@ -26,10 +26,10 @@ Clone da landing page oficial do grupo japonês ATARASHII GAKKO!, apresentando d
 
 ## 🛠️ Tecnologias Utilizadas
 
-- **Framework:** Astro 5.14.1
+- **Framework:** Astro
 - **Estilização:** SCSS/Sass
 - **Ícones:** FontAwesome
-- **Deploy:** Vercel (configurado)
+- **Deploy:** Vercel
 - **Tipagem:** TypeScript
 
 ## 📂 Estrutura do Projeto
