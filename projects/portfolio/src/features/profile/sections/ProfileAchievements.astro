@@ -14,6 +14,7 @@ import AcademicExcellenceImg from "@assets/images/achievements/etec/academic-exc
 
 import SimplilearnBadgeImg from "@assets/images/achievements/simplilearn/simplilearn-badge.png"
 import HtmlCertImg from "@assets/images/achievements/simplilearn/introduction-to-html-certificate.png";
+import JavaCertImg from "@assets/images/achievements/simplilearn/java-programming-for-beginners-certificate.png";
 
 interface Achievement {
   title: string;
@@ -104,6 +105,24 @@ const achievements: Achievement[] = [
         name: "Certificado",
         file: "/documents/achievements/simplilearn/introduction-to-html-certificate.pdf",
         image: HtmlCertImg,
+      },
+    ],
+  },
+  {
+    title: "Java Programming for Beginners",
+    institution: "Simplilearn SkillUP",
+    date: "Julho 2025",
+    description:
+      "Curso introdutório focado nos fundamentos da linguagem Java e programação orientada a objetos.",
+    details:
+      "Abrange sintaxe básica da linguagem Java, estruturas de controle, manipulação de dados e conceitos essenciais de Orientação a Objetos para o desenvolvimento de aplicações.",
+    icon: "fa-laptop-code",
+    badge: SimplilearnBadgeImg,
+    documents: [
+      {
+        name: "Certificado",
+        file: "/documents/achievements/simplilearn/java-programming-for-beginners-certificate.pdf",
+        image: JavaCertImg,
       },
     ],
   },
