@@ -12,6 +12,9 @@ import OracleCertImg from "@assets/images/achievements/oracle/oci-foundations/or
 import EtecBadgeImg from "@assets/images/achievements/etec/cps.svg";
 import AcademicExcellenceImg from "@assets/images/achievements/etec/academic-excellence-certificate.jpg";
 
+import SimplilearnBadgeImg from "@assets/images/achievements/simplilearn/simplilearn-badge.png"
+import HtmlCertImg from "@assets/images/achievements/simplilearn/introduction-to-html-certificate.png";
+
 interface Achievement {
   title: string;
   institution: string;
@@ -83,6 +86,24 @@ const achievements: Achievement[] = [
         name: "Certificado de Destaque",
         file: "/documents/achievements/etec/academic-excellence-certificate.pdf",
         image: AcademicExcellenceImg,
+      },
+    ],
+  },
+  {
+    title: "Introduction to HTML",
+    institution: "Simplilearn SkillUP",
+    date: "Julho 2025",
+    description:
+      "Curso introdutório sobre estruturação de documentos web e semântica HTML.",
+    details:
+      "Fundamentos da linguagem de marcação HTML, estrutura de páginas, tags semânticas e boas práticas iniciais para desenvolvimento web.",
+    icon: "fa-code",
+    badge: SimplilearnBadgeImg,
+    documents: [
+      {
+        name: "Certificado",
+        file: "/documents/achievements/simplilearn/introduction-to-html-certificate.pdf",
+        image: HtmlCertImg,
       },
     ],
   },
