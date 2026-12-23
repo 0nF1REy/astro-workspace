@@ -1,7 +1,5 @@
 import { gsap } from "gsap";
 
-const IS_CHRISTMAS_ENABLED = true;
-
 let cleanupSnow: (() => void) | null = null;
 
 type Snowflake = {
@@ -14,6 +12,10 @@ type Snowflake = {
   angle: number;
   alpha: number;
 };
+
+function isChristmasDay(date: Date = new Date()): boolean {
+  return date.getMonth() === 11 && date.getDate() === 25;
+}
 
 function createFlake(
   width: number,
@@ -44,7 +46,7 @@ export function initChristmasSnow() {
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  if (!IS_CHRISTMAS_ENABLED || prefersReducedMotion) {
+  if (!isChristmasDay() || prefersReducedMotion) {
     canvasEl.hidden = true;
     return;
   }
