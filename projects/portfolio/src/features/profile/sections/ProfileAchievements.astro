@@ -12,7 +12,7 @@ import OracleCertImg from "@assets/images/achievements/oracle/oci-foundations/or
 import EtecBadgeImg from "@assets/images/achievements/etec/cps.svg";
 import AcademicExcellenceImg from "@assets/images/achievements/etec/academic-excellence-certificate.jpg";
 
-import SimplilearnBadgeImg from "@assets/images/achievements/simplilearn/simplilearn-badge.png"
+import SimplilearnBadgeImg from "@assets/images/achievements/simplilearn/simplilearn-badge.png";
 import HtmlCertImg from "@assets/images/achievements/simplilearn/introduction-to-html-certificate.png";
 import FullStackJavaCertImg from "@assets/images/achievements/simplilearn/getting-started-with-full-stack-java-development-certificate.png";
 import FrontEndCertImg from "@assets/images/achievements/simplilearn/introduction-to-front-end-development-certificate.png";
@@ -184,6 +184,10 @@ const achievements: Achievement[] = [
     ],
   },
 ];
+
+const INITIAL_VISIBLE_COUNT = 3;
+const featuredAchievements = achievements.slice(0, INITIAL_VISIBLE_COUNT);
+const extraAchievements = achievements.slice(INITIAL_VISIBLE_COUNT);
 ---
 
 <div class="achievements-header">
@@ -193,7 +197,7 @@ const achievements: Achievement[] = [
 
 <div class="achievements-grid">
   {
-    achievements.map((item) => (
+    featuredAchievements.map((item) => (
       <div class="achievement-card">
         <div class="card-content">
           <div class="card-main">
@@ -231,7 +235,12 @@ const achievements: Achievement[] = [
           <div class="documents-preview">
             {item.documents.map((doc) => (
               <div class="doc-item">
-                <a href={doc.file} target="_blank" class="image-link">
+                <a
+                  href={doc.file}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="image-link"
+                >
                   <div class="image-wrapper">
                     <div class="zoom-overlay">
                       <i class="fa-solid fa-magnifying-glass-plus" />
@@ -245,7 +254,12 @@ const achievements: Achievement[] = [
                     />
                   </div>
                 </a>
-                <a href={doc.file} target="_blank" class="pdf-link">
+                <a
+                  href={doc.file}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pdf-link"
+                >
                   <i class="fa-solid fa-file-pdf" />
                   <span>{doc.name} (PDF)</span>
                 </a>
@@ -257,6 +271,164 @@ const achievements: Achievement[] = [
     ))
   }
 </div>
+
+{
+  extraAchievements.length > 0 && (
+    <>
+      <div
+        id="achievements-extra"
+        class="achievements-extra"
+        data-achievements-extra
+        hidden
+      >
+        {extraAchievements.map((item) => (
+          <div class="achievement-card">
+            <div class="card-content">
+              <div class="card-main">
+                <div
+                  class="achievement-visual"
+                  title={item.badge ? `Selo oficial ${item.title}` : item.title}
+                >
+                  {item.badge ? (
+                    <Image
+                      src={item.badge}
+                      alt={`Badge oficial da conquista: ${item.title}`}
+                      class="badge-img"
+                      width={65}
+                      height={65}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="achievement-icon">
+                      <i class={`fa-solid ${item.icon}`} />
+                    </div>
+                  )}
+                </div>
+                <div class="achievement-info">
+                  <span class="date">{item.date}</span>
+                  <h3>{item.title}</h3>
+                  <p class="institution">{item.institution}</p>
+                </div>
+              </div>
+
+              <div class="card-text">
+                <p class="highlight">{item.description}</p>
+                <p>{item.details}</p>
+              </div>
+
+              <div class="documents-preview">
+                {item.documents.map((doc) => (
+                  <div class="doc-item">
+                    <a
+                      href={doc.file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="image-link"
+                    >
+                      <div class="image-wrapper">
+                        <div class="zoom-overlay">
+                          <i class="fa-solid fa-magnifying-glass-plus" />
+                        </div>
+                        <Image
+                          src={doc.image}
+                          alt={doc.name}
+                          width={400}
+                          height={280}
+                          loading="lazy"
+                          class="preview-img"
+                        />
+                      </div>
+                    </a>
+                    <a
+                      href={doc.file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pdf-link"
+                    >
+                      <i class="fa-solid fa-file-pdf" />
+                      <span>{doc.name} (PDF)</span>
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="achievements-toggle-wrap">
+        <button
+          type="button"
+          class="achievements-toggle-btn"
+          data-achievements-toggle
+          data-extra-count={String(extraAchievements.length)}
+          aria-expanded="false"
+          aria-controls="achievements-extra"
+        >
+          <span data-achievements-label>
+            Ver mais certificações (+{extraAchievements.length})
+          </span>
+          <i
+            class="fa-solid fa-chevron-down"
+            data-achievements-icon
+            aria-hidden="true"
+          />
+        </button>
+      </div>
+    </>
+  )
+}
+
+<script>
+  const handleAchievementsToggle = (event: MouseEvent) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const toggleBtn = target.closest("[data-achievements-toggle]");
+    if (!(toggleBtn instanceof HTMLButtonElement)) return;
+
+    const extraContainer = document.querySelector("[data-achievements-extra]");
+    if (!(extraContainer instanceof HTMLElement)) return;
+
+    const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+    const nextExpanded = !isExpanded;
+
+    extraContainer.hidden = !nextExpanded;
+    toggleBtn.setAttribute("aria-expanded", String(nextExpanded));
+
+    const label = toggleBtn.querySelector("[data-achievements-label]");
+    const icon = toggleBtn.querySelector("[data-achievements-icon]");
+    const extraCount = toggleBtn.dataset.extraCount ?? "";
+
+    if (label) {
+      label.textContent = nextExpanded
+        ? "Ver menos certificações"
+        : `Ver mais certificações (+${extraCount})`;
+    }
+
+    if (icon) {
+      icon.classList.toggle("fa-chevron-down", !nextExpanded);
+      icon.classList.toggle("fa-chevron-up", nextExpanded);
+    }
+
+    if (!nextExpanded) {
+      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+        .matches
+        ? "auto"
+        : "smooth";
+      toggleBtn.scrollIntoView({ behavior, block: "center" });
+    }
+  };
+
+  const windowWithFlag = window as Window & {
+    __achievementsToggleBound?: boolean;
+  };
+
+  if (!windowWithFlag.__achievementsToggleBound) {
+    document.addEventListener("click", handleAchievementsToggle);
+    windowWithFlag.__achievementsToggleBound = true;
+  }
+</script>
 
 <style>
   .achievements-header {
@@ -292,6 +464,53 @@ const achievements: Achievement[] = [
 
   .achievement-card:not(:last-child) {
     margin-bottom: 2rem;
+  }
+
+  .achievements-extra {
+    margin-top: 2rem;
+  }
+
+  .achievements-extra[hidden] {
+    display: none;
+  }
+
+  .achievements-toggle-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5rem;
+  }
+
+  .achievements-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--primary-clr-400);
+    background: rgba(30, 113, 183, 0.14);
+    color: var(--secondary-clr-100);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    transition:
+      transform 0.2s ease,
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .achievements-toggle-btn:hover {
+    transform: translateY(-2px);
+    background: var(--primary-clr-400);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(30, 113, 183, 0.25);
+  }
+
+  .achievements-toggle-btn i {
+    font-size: 0.85rem;
+    transition: transform 0.2s ease;
   }
 
   .card-main {

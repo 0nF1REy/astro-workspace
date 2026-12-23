@@ -4,6 +4,7 @@ import ProfileHero from "./sections/ProfileHero.astro";
 import ProfileExperience from "./sections/ProfileExperience.astro";
 import ProfileEducation from "./sections/ProfileEducation.astro";
 import ProfileAchievements from "./sections/ProfileAchievements.astro";
+import ProfileNextSteps from "./sections/ProfileNextSteps.astro";
 ---
 
 <ProfileHero />
@@ -18,4 +19,8 @@ import ProfileAchievements from "./sections/ProfileAchievements.astro";
 
 <Section id="achievements">
   <ProfileAchievements />
+</Section>
+
+<Section id="next-steps" isZebra={true}>
+  <ProfileNextSteps />
 </Section>

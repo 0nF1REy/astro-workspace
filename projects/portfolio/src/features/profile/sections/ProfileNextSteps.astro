@@ -1,0 +1,118 @@
+---
+import Button from "@components/Button.astro";
+---
+
+<div class="next-steps">
+  <div class="next-steps__content">
+    <span class="next-steps__eyebrow">Próximos passos</span>
+    <h2>Quer ver isso na prática?</h2>
+    <p class="next-steps__description">
+      Depois de conhecer minha trajetória e certificações, explore os projetos
+      que desenvolvi e os artigos técnicos que publico no blog.
+    </p>
+
+    <div class="next-steps__actions">
+      <Button text="Explorar projetos" href="/project" />
+      <a class="next-steps__link" href="/blog">
+        <span>Ler artigos</span>
+        <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .next-steps {
+    background: rgba(17, 24, 39, 0.4);
+    border: 1px solid var(--secondary-clr-400);
+    border-radius: 1rem;
+    padding: 2rem;
+    transition: border-color 0.3s ease;
+  }
+
+  .next-steps:hover {
+    border-color: var(--primary-clr-400);
+  }
+
+  .next-steps__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 62ch;
+    margin-inline: auto;
+  }
+
+  .next-steps__eyebrow {
+    font-size: 0.8rem;
+    color: var(--accent-clr-400);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.6rem;
+  }
+
+  .next-steps h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: #fff;
+    margin: 0 0 0.9rem;
+    line-height: 1.25;
+  }
+
+  .next-steps__description {
+    color: var(--secondary-clr-200);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+  }
+
+  .next-steps__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .next-steps__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 5rem;
+    border: 1px solid var(--secondary-clr-400);
+    background: rgba(17, 24, 39, 0.55);
+    color: var(--secondary-clr-100);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .next-steps__link:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-clr-400);
+    background-color: rgba(30, 113, 183, 0.14);
+    color: #fff;
+  }
+
+  .next-steps__link i {
+    font-size: 0.9rem;
+    transition: transform 0.2s ease;
+  }
+
+  .next-steps__link:hover i {
+    transform: translateX(4px);
+  }
+
+  @media (width >= 768px) {
+    .next-steps {
+      padding: 3rem 2.5rem;
+    }
+  }
+</style>
