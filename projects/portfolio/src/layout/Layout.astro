@@ -75,6 +75,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <canvas id="bg-canvas"></canvas>
+    <canvas id="snow-canvas" aria-hidden="true" hidden></canvas>
 
     <Header
       client:load
@@ -101,6 +102,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         pointer-events: none;
       }
 
+      #snow-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        z-index: 90;
+        pointer-events: none;
+      }
+
+      #snow-canvas[hidden] {
+        display: none;
+      }
+
       section {
         position: relative;
         background: transparent !important;
@@ -112,9 +127,20 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         destroyLayoutParticles,
         initLayoutParticles,
       } from "@layout/layout-particles";
+      import {
+        destroyChristmasSnow,
+        initChristmasSnow,
+      } from "@layout/christmas-snow";
 
-      document.addEventListener("astro:page-load", initLayoutParticles);
-      document.addEventListener("astro:before-swap", destroyLayoutParticles);
+      document.addEventListener("astro:page-load", () => {
+        initLayoutParticles();
+        initChristmasSnow();
+      });
+
+      document.addEventListener("astro:before-swap", () => {
+        destroyLayoutParticles();
+        destroyChristmasSnow();
+      });
     </script>
     <script is:inline type="module" src="/scripts/media-fallback.js"></script>
     <script is:inline type="module" src="/scripts/project-media.js"></script>
