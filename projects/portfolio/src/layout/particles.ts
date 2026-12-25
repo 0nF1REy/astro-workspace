@@ -52,14 +52,33 @@ export function initLayoutParticles() {
 
   let particles: ParticleInstance[] = [];
   const particleCount = 60;
+  let width = 0;
+  let height = 0;
 
   function resize() {
-    canvasEl.width = window.innerWidth;
-    canvasEl.height = window.innerHeight;
-    particles = Array.from(
-      { length: particleCount },
-      () => new Particle(canvasEl.width, canvasEl.height),
-    );
+    const nextWidth = window.innerWidth;
+    const nextHeight = window.innerHeight;
+
+    if (nextWidth === 0 || nextHeight === 0) return;
+    if (nextWidth === width && nextHeight === height) return;
+
+    width = nextWidth;
+    height = nextHeight;
+    canvasEl.width = width;
+    canvasEl.height = height;
+
+    if (particles.length === 0) {
+      particles = Array.from(
+        { length: particleCount },
+        () => new Particle(width, height),
+      );
+      return;
+    }
+
+    for (let i = 0; i < particles.length; i++) {
+      particles[i].x = Math.min(width, Math.max(0, particles[i].x));
+      particles[i].y = Math.min(height, Math.max(0, particles[i].y));
+    }
   }
 
   function animate() {
