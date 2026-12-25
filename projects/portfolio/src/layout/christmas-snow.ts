@@ -62,15 +62,47 @@ export function initChristmasSnow() {
   let height = 0;
 
   function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
+    const nextWidth = window.innerWidth;
+    const nextHeight = window.innerHeight;
+
+    if (nextWidth === 0 || nextHeight === 0) return;
+    if (nextWidth === width && nextHeight === height) return;
+
+    const prevWidth = width;
+    const prevHeight = height;
+
+    width = nextWidth;
+    height = nextHeight;
     canvasEl.width = width;
     canvasEl.height = height;
 
-    const count = Math.min(90, Math.max(40, Math.floor(width / 18)));
-    flakes = Array.from({ length: count }, () =>
-      createFlake(width, height, false),
-    );
+    const targetCount = Math.min(90, Math.max(40, Math.floor(width / 18)));
+
+    if (flakes.length === 0) {
+      flakes = Array.from({ length: targetCount }, () =>
+        createFlake(width, height, false),
+      );
+      return;
+    }
+
+    if (prevWidth > 0 && prevHeight > 0) {
+      const scaleX = width / prevWidth;
+      const scaleY = height / prevHeight;
+
+      for (let i = 0; i < flakes.length; i++) {
+        flakes[i].x *= scaleX;
+        flakes[i].y *= scaleY;
+      }
+    }
+
+    if (flakes.length < targetCount) {
+      const missing = targetCount - flakes.length;
+      for (let i = 0; i < missing; i++) {
+        flakes.push(createFlake(width, height, false));
+      }
+    } else if (flakes.length > targetCount) {
+      flakes.length = targetCount;
+    }
   }
 
   function animate() {
