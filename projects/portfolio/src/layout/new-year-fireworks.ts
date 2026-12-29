@@ -55,11 +55,6 @@ const BURST_STYLES: readonly BurstStyle[] = [
 ];
 
 function isNewYearDay(date: Date = new Date()): boolean {
-  if (import.meta.env.DEV) {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("__forceNewYear") === "1") return true;
-  }
-
   return date.getMonth() === 0 && date.getDate() === 1;
 }
 
